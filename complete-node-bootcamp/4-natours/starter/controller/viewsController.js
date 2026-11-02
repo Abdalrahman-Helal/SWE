@@ -43,6 +43,13 @@ exports.getTour = catchAsync(async (req, res, next) => {
 
 exports.getLoginForm = (req, res,) => {
   res.status(200).render('login', {
-    title: 'Login into your a ccount'
+    title: 'Login into your account'
+  });
+}
+
+
+exports.getAccount = (req, res) => {
+  res.status(200).render('account', {
+    title: 'Your account'
   });
 }
