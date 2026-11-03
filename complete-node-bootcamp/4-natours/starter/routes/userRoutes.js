@@ -1,8 +1,10 @@
 const express = require('express');
+const multer = require('multer');
 
 const userController = require('../controller/userController');
 const authController = require('../controller/authController');
 
+const upload = multer({ dest: 'public/img/users'})
 
 const router = express.Router();
 
@@ -28,7 +30,7 @@ router.get(
   userController.getUser
 );
 
-router.patch('/updateMe', userController.updateMe);
+router.patch('/updateMe', upload.single('photo'), userController.updateMe);
 router.delete('/deleteMe', userController.deleteMe)
 
 router.use(authController.restrictTo('admin'));
