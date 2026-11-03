@@ -52,19 +52,14 @@ const userSchema = new mongoose.Schema({
 });
 
 
-// userSchema.pre('save', async function (next) {
-//   // only run this function if password acctually modified 
-//   if (!this.isModified('password')) return next();
-
-//   // if (!this.isNew) this.passwordChangedAt = Date.now() - 1000;
-
-//   // Hash the password with cost of 12
-//   this.password = await bcrypt.hash(this.password, 12)
-
-//   // Delete passwordCofirm field
-//   this.passwordConfirm = undefined;
-//   next();
-// })
+userSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) return next();
+  if (!this.password.startsWith('$2')) {
+    this.password = await bcrypt.hash(this.password, 12);
+  }
+  this.passwordConfirm = undefined;
+  next();
+})
 
 
 // userSchema.pre('save', function(next) {
