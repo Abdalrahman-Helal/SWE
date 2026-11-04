@@ -1,8 +1,40 @@
+const multer = require('multer');
+const sharp = require('sharp')
+
 const Tour = require('../models/tourModel');
 const AppError = require('../utils/appErrors');
 const catchAsync = require('../utils/catchAsync')
 const factory = require('./handlerFactory');
 
+const multerStorage = multer.memoryStorage();
+
+const multerFilter = (req, file, cb) => {
+  if (file.mimetype.startsWith('image')) {
+    cb(null, true);
+  } else {
+    cb(new AppError('Not an image! Please upload only images', 404), false);
+  }
+}
+
+const upload = multer({
+  storage: multerStorage,
+  fileFilter: multerFilter
+})
+
+// .fields is used to upload multiple images with different names , -> req.files
+exports.uploadTourImages = upload.fields([
+  { name : 'imageCover', maxCount: 1 },
+  { name : 'images', maxCount: 3 },
+])
+
+// upload.single('image') // to upload a single image . -> req.file
+// upload.array('image',5) // to upload multiple images , max 5 images , -> req.files
+
+
+exports.resizeTourImages = catchAsync(async (req, res, next) => {
+  console.log(req.files);
+  next();
+})
 exports.aliasTopTours = (req, res, next) => {
   req.query.limit = '5';
   req.query.sort = '-ratingAverage,price'
