@@ -13,7 +13,7 @@ module.exports = class Email {
   }
 
   newTransport(){
-    if(process.env.EMAIL_PROVIDER === 'sendgrid' || process.env.NODE_ENV === 'production'){
+    if(process.env.NODE_ENV === 'production'){
       // Sendgrid
       return nodemailer.createTransport({
         service: 'SendGrid',
@@ -65,3 +65,4 @@ module.exports = class Email {
     await this.send('passwordReset', 'Your password reset token (valid for only 10 minutes)')
   }
 }
+
