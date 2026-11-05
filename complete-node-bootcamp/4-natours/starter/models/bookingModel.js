@@ -25,12 +25,13 @@ const BookingSchema = new mongoose.Schema({
   }
 })
 
-bookikngSchema.pre(/^find/, function (next) {
+BookingSchema.pre(/^find/, function (next) {
   this.populate('user').populate({
     path: 'tour',
     select: 'name'
   })
-}):
+  next()
+})
 
 
 const Booking = mongoose.model('Booking', BookingSchema)
