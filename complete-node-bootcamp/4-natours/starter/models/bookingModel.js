@@ -34,5 +34,7 @@ BookingSchema.pre(/^find/, function (next) {
 })
 
 
+
+
 const Booking = mongoose.model('Booking', BookingSchema)
 module.exports = Booking
