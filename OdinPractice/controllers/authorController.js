@@ -1,7 +1,7 @@
 const CustomNotFoundError = require('../errors/customNotFoundError');
 const db = require('../db');
 
-export async function getAllAuthors(req, res) {
+async function getAllAuthors(req, res) {
   const auhtors = await db.getAllAuthors();
   res.send(auhtors);
 }
@@ -18,4 +18,4 @@ async function getAuthorById(req, res) {
   res.send(`Author Name ${author.name}`);
 }
 
-module.exports = { getAuthorById };
+module.exports = { getAllAuthors, getAuthorById };
